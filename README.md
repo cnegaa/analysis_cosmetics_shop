@@ -12,8 +12,11 @@
 
 Для более устойчивого хранения данных о магазине, было решено создать БД (PostgreSQL) и перенести в нее информацию о магазине (Excel)
 ### Результаты 
-### 1. Cоздана БД cosmetics_shop со следующей структурой
-### 2. Cоздан python скрипт выполняющий ETL процессы
+#### 1. Cоздана БД cosmetics_shop со следующей структурой
+
+[Структура Базы данных cosmetics shop](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/SQL/cosmetics_shop.png)
+
+#### 2. Cоздан python скрипт выполняющий ETL процессы
 
 ## Результаты анализа
 
