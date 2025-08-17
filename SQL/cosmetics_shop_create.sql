@@ -1,5 +1,4 @@
---Для хранения информации, создадим BD cosmetics_shop и заполним ее таблицами
-
+--Для хранения информации, создадим db cosmetics_shop и заполним ее таблицами
 
 --Создаем таблицу shop_customer
 create table shop_customer (
@@ -12,8 +11,6 @@ create table shop_customer (
     region varchar(100),
     )
 
-    
-ADD colu
     
 --Создаем таблицу shop_order
 create table shop_order (
@@ -31,12 +28,11 @@ create table shop_orderitem (
 	foreign key (id_order) references shop_order(id_order)
 	)
 
-alter table shop_orderitem
-add constraint id_product
-foreign key (id_product)
-references shop_product(id_product);	
+-- alter table shop_orderitem
+-- add constraint id_product
+-- foreign key (id_product)
+-- references shop_product(id_product);	
 	
-
 create table shop_product (
 	id_product	int primary key,
 	title_product	varchar(100),

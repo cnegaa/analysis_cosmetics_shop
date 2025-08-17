@@ -25,6 +25,5 @@ def main():
                 print(f'Ошибка {obj.name}: {exc}')
 
 
-
 if __name__ == '__main__':
     main()
