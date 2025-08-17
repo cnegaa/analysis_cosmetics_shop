@@ -1,17 +1,33 @@
 import pandas as pd
 import sqlalchemy
- 
- 
+import json
+
+
 # Создаем подключение к БД cosmetics_shop
-def create_pg_engine():
-    return sqlalchemy.create_engine('postgresql://postgres:3ieroc01@localhost/cosmetics_shop')
+def create_pg_engine(config_path):
+    '''
+    Подключается к БД
+    Parameters
+    ----------
+    config_path - Путь до config.json, с данными для подключения
 
+    Returns
+    -------
+    engine  
+    '''
 
-# user = "postgres"
-# password = quote_plus("3ieroc01")  # экранирует символы
-# host = "localhost"
-# port = "5432"
-# db = "cosmetics_shop"
+    with open(config_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+
+    # Получаем имя БД и пароль
+    user = data['user']
+    password = data['password']
+    host = data['host']
+    port = data['port']
+    name_bd = data['name_db']
+
+    return sqlalchemy.create_engine(f'postgresql://{user}:{password}@{host}/{name_bd}')
+
 
 def load_from_table(engine, table_name):
     '''
@@ -28,8 +44,6 @@ def load_from_table(engine, table_name):
     sql_cosmetics_shop = f'select * from {table_name}'
     df_cosmetics_shop = pd.read_sql_query(sql_cosmetics_shop, engine)
     return df_cosmetics_shop
-
-
 
 
 def update_from_df(engine, table_name, col_name, id_col, df):
@@ -52,14 +66,13 @@ def update_from_df(engine, table_name, col_name, id_col, df):
 
     # Обновляем данные в основной таблице по ключу
     with engine.begin() as conn:
-        result = conn.execute(sqlalchemy.text(f"""
+        result = conn.execute(sqlalchemy.text(f'''
             UPDATE {table_name} AS t
             SET {col_name} = tmp.{col_name}
             FROM tmp_update AS tmp
             WHERE t.{id_col} = tmp.{id_col}
-        """))
+        '''))
 
     # Удаляем временную таблицу
     with engine.begin() as conn:
-        conn.execute(sqlalchemy.text("DROP TABLE tmp_update"))
-
+        conn.execute(sqlalchemy.text('DROP TABLE tmp_update'))
