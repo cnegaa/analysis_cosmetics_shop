@@ -12,14 +12,14 @@
 
 Для более устойчивого хранения данных о магазине, было решено создать БД (PostgreSQL) и перенести в нее информацию о магазине (Excel)
 ### 1. Cоздана БД cosmetics_shop со следующей структурой
-<image src="SQL/cosmetics_shop.png" alt="Структура Базы данных cosmetics shop" width="600" height="300">
+<image src="sql/cosmetics_shop.png" alt="Структура Базы данных cosmetics shop" width="600" height="300">
 
 ### 2. Cоздан python скрипт выполняющий ETL процессы
 
 ## Результаты анализа
 
 ### 1. Когортный анализ 
-[research_category.ipynb](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/research_category.ipynb)
+##### [research_category.ipynb](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/research_category.ipynb)
 - Аудитория магазина преимущественно **женская**, с наибольшей концентрацией клиентов в **центральном регионе**.  
 - **Самая многочисленная возрастная категория** — *от 25 до 35 лет*, на втором месте — *от 35 до 45 лет*.  
 - Наибольшее количество заказов приходится на аудиторию *от 25 до 35 лет*.  
@@ -29,7 +29,7 @@
 ---
 
 ### 2. Финансовый анализ
-[research_finance.ipynb](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/research_finance.ipynb)
+##### [research_finance.ipynb](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/research_finance.ipynb)
 - **Пик выручки** за первое полугодие приходится на **март**.  
 - **Наибольший средний чек** у категории *от 35 до 45 лет*.  
 - **Наибольшая доля выручки** формируется за счёт категории *от 25 до 35 лет*.  
@@ -41,7 +41,7 @@
 ---
 
 ### 3. Анализ возвращаемости
-[research_retention.ipynb](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/research_retention.ipynb)
+##### [research_retention.ipynb](https://github.com/cnegaa/analysis_cosmetics_shop/blob/main/research_retention.ipynb)
 - **Общий уровень возвращаемости** клиентов — **73%**, что является высоким показателем.  
 - Основной вклад в возвратность вносит аудитория *25–35 лет*.  
 - **Наибольшее количество новых клиентов** — в категории *35–45 лет*, но из них вернулось менее 15%.  
